@@ -276,6 +276,15 @@ Or from the checkout: `./scripts/uninstall.sh --udev --purge`.
 - Check `~/.config/LUMonitor/backend.log`; make sure Python 3.8+, Pillow and (for the window/tray) Electron are installed. `sh scripts/install.sh --check` shows what was detected.
 - On GNOME, tray icons need the AppIndicator/KStatusNotifierItem extension; the window itself works without it.
 
+**App menu or taskbar still shows the old icon after upgrading**
+- Desktop shells cache launcher icons in memory. KDE Plasma may keep the previous icon for an already-running window/panel until the shell reloads its icon cache:
+  ```bash
+  kbuildsycoca6 --noincremental
+  gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor
+  systemctl --user restart plasma-plasmashell.service   # or log out and back in
+  ```
+- On GNOME/XFCE, log out and back in if the old icon is still shown; the icon files in `~/.local/share/icons/hicolor` are already the Prism Beam artwork.
+
 **Kernel driver isn't loaded**
 - For NZXT coolers, `nzxt_kraken3` is in-tree on modern kernels. Check `ls /sys/class/hwmon/*/name` for `z53`; if missing, load `modprobe nzxt_kraken3` and make sure the pump's USB header and SATA power are connected. Without the driver the app can still talk to the LCD and cooling over HID directly once permitted, but telemetry is reduced.
 - ASUS Ryujin III coolers do not use `nzxt_kraken3`; they report telemetry directly over HID. If no cooler is detected, check that the USB header and SATA/power cables are connected and rescan.
