@@ -1,0 +1,16 @@
+{
+  "name": "lumonitor",
+  "productName": "LUMonitor",
+  "version": "1.0.0",
+  "description": "Local-first LCD, pump and fan control for NZXT Kraken and ASUS Ryujin coolers on Linux.",
+  "main": "electron/main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "LUMonitor contributors",
+  "scripts": {
+    "start": "electron .",
+    "demo": "LUMONITOR_DEMO=1 electron .",
+    "backend": "python3 backend/server.py --open",
+    "backend:demo": "python3 backend/server.py --demo --open"
+  }
+}

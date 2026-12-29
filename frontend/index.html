@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#070910" />
+    <meta name="description" content="LUMonitor — local-first LCD, pump and fan control for NZXT Kraken and ASUS Ryujin coolers on Linux." />
+    <title>LUMonitor</title>
+    <link rel="icon" type="image/png" href="/img/icon-64.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/cooling.css" />
+    <link rel="stylesheet" href="/css/lcd.css" />
+    <link rel="stylesheet" href="/css/settings.css" />
+    <link rel="stylesheet" href="/css/builder.css" />
+    <link rel="stylesheet" href="/css/color-picker.css" />
+    <link rel="stylesheet" href="/css/overlays.css" />
+  </head>
+  <body>
+    <div id="app" class="app is-booting">
+      <div class="ambient" aria-hidden="true">
+        <div class="ambient-orb ambient-orb-a"></div>
+        <div class="ambient-orb ambient-orb-b"></div>
+        <div class="ambient-grid"></div>
+      </div>
+
+      <header id="titlebar" class="titlebar"></header>
+
+      <aside id="sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+      <main id="content" class="content" tabindex="-1">
+        <div class="boot-screen" id="boot-screen">
+          <div class="boot-mark" id="boot-mark"></div>
+          <div class="boot-title">LUMonitor</div>
+          <div class="boot-sub" id="boot-sub">Waking up your liquid cooler…</div>
+          <div class="boot-bar"><span></span></div>
+        </div>
+      </main>
+
+      <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+      <div id="modal-root"></div>
+    </div>
+
+    <noscript>
+      <div style="padding: 40px; color: #eef2fa; font-family: sans-serif; background: #070910">
+        LUMonitor needs JavaScript enabled.
+      </div>
+    </noscript>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
