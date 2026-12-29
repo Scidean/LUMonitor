@@ -476,7 +476,13 @@ if have update-desktop-database; then
   update-desktop-database "$DESKTOP_DIR" >/dev/null 2>&1 || true
 fi
 if have gtk-update-icon-cache; then
-  gtk-update-icon-cache -q -t "$ICON_BASE" >/dev/null 2>&1 || true
+  gtk-update-icon-cache -f -q -t "$ICON_BASE" >/dev/null 2>&1 || true
+fi
+# Refresh the KDE service/icon cache so menu entries and launchers update immediately.
+if have kbuildsycoca6; then
+  kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
+elif have kbuildsycoca5; then
+  kbuildsycoca5 --noincremental >/dev/null 2>&1 || true
 fi
 echo "  Desktop entry and icons installed."
 
