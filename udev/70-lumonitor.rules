@@ -1,0 +1,43 @@
+# LUMonitor — allow the active local desktop user to talk to NZXT Kraken
+# and ASUS Ryujin LCD coolers without running as root.
+#
+# Supported USB IDs:
+#   1e71:3008  Kraken Z53 / Z63 / Z73 (320x320 round)
+#   1e71:300c  Kraken Elite (2023)     (640x640 round)
+#   1e71:300e  Kraken (2023)           (240x240 square)
+#   1e71:3012  Kraken Elite (2024)     (640x640 round)
+#   1e71:3014  Kraken Plus (2025)      (240x240 square)
+#
+#   0b05:1aa2  ASUS Ryujin III 360        (320x240 LCD)
+#   0b05:1ada  ASUS Ryujin III White      (320x240 LCD)
+#   0b05:1ade  ASUS Ryujin III EVA        (320x240 LCD)
+#   0b05:1bcb  ASUS Ryujin III Extreme    (640x480 LCD)
+#
+# HID exposes status, LCD settings and pump/fan control; vendor-specific bulk
+# endpoints carry framebuffer updates (NZXT EP 0x02, ASUS EP 0x01).
+# Access is granted to the active local session through udev/logind (or
+# elogind) uaccess ACLs, so no distro-specific group name (wheel/plugdev) is
+# required. On systems without uaccess support, grant your user read/write
+# access to these device nodes through your distro's udev/group setup.
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e71", ATTRS{idProduct}=="3008", MODE="0660", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e71", ATTRS{idProduct}=="300c", MODE="0660", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e71", ATTRS{idProduct}=="300e", MODE="0660", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e71", ATTRS{idProduct}=="3012", MODE="0660", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1e71", ATTRS{idProduct}=="3014", MODE="0660", TAG+="uaccess"
+
+# Interface 0 is vendor-specific: bulk OUT endpoint 0x02 used for LCD uploads.
+SUBSYSTEM=="usb", ATTR{idVendor}=="1e71", ATTR{idProduct}=="3008", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1e71", ATTR{idProduct}=="300c", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1e71", ATTR{idProduct}=="300e", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1e71", ATTR{idProduct}=="3012", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1e71", ATTR{idProduct}=="3014", MODE="0660", TAG+="uaccess"
+
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1aa2", MODE="0660", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1ada", MODE="0660", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1ade", MODE="0660", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1bcb", MODE="0660", TAG+="uaccess"
+
+SUBSYSTEM=="usb", ATTR{idVendor}=="0b05", ATTR{idProduct}=="1aa2", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0b05", ATTR{idProduct}=="1ada", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0b05", ATTR{idProduct}=="1ade", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0b05", ATTR{idProduct}=="1bcb", MODE="0660", TAG+="uaccess"
